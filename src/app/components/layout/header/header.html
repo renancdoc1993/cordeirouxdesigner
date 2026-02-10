@@ -1,0 +1,38 @@
+<header class="site-header">
+  <div class="container header-content">
+    <div class="logo">
+      <a routerLink="/" (click)="closeMenu()">
+        <img src="/assets/cordeiro-ux.png" alt="Logo Cordeiro UX">
+      </a>
+    </div>
+
+    <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen" aria-label="Abrir menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <nav class="main-nav" [class.open]="isMenuOpen">
+      <ul>
+        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">Home</a></li>
+        <li><a routerLink="/sobre" routerLinkActive="active" (click)="closeMenu()">Sobre</a></li>
+        <li><a routerLink="/portfolio" routerLinkActive="active" (click)="closeMenu()">Portfólio</a></li>
+        <li><a routerLink="/contato" routerLinkActive="active" (click)="closeMenu()">Contato</a></li>
+
+        <li class="mobile-only">
+          <a href="https://wa.me/5521967145774" target="_blank" class="btn-wpp-header">
+            Fale no WhatsApp 💬
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-action desktop-only">
+      <a href="https://wa.me/5521967145774?text=Olá%20Renan!"
+         target="_blank"
+         class="btn-wpp-header">
+         Fale no WhatsApp 💬
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,20 @@
+<a [routerLink]="route" class="card">
+
+  <div class="card-image">
+    <img [src]="image" [alt]="title" loading="lazy">
+  </div>
+
+  <div class="card-content">
+
+    <h3>{{ title }}</h3>
+
+    <p>{{ description }}</p>
+
+    <div class="card-tags" *ngIf="tags.length > 0">
+      <span class="tag" *ngFor="let tag of tags">
+        {{ tag }}
+      </span>
+    </div>
+
+  </div>
+</a>

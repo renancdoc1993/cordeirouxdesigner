@@ -1,0 +1,114 @@
+<section class="about-page">
+  <div class="container">
+
+    <div class="profile-header">
+      <div class="profile-image-container">
+        <img src="assets/sobre-renan.jpg" alt="Foto de Renan Cordeiro" class="profile-img">
+        <div class="circle-decoration"></div>
+      </div>
+
+      <div class="profile-bio">
+        <h4>Olá, eu sou o Renan 👋</h4>
+        <h1>Product Designer & <br><span  class="highlight">UI Developer</span></h1>
+
+        <p>
+          Com <strong>6 anos de experiência</strong>, atuo criando produtos digitais de média e alta complexidade.
+          Meu foco é integrar UX, UI e Front-end para entregar soluções escaláveis e centradas no usuário.
+        </p>
+
+        <p>
+          Especialista em sistemas financeiros e portais corporativos, atualmente colaboro com o
+          <strong>Banco Sicoob</strong> garantindo consistência visual e qualidade técnica.
+        </p>
+
+        <div class="bio-actions">
+         <button (click)="downloadCV()" class="btn-download">
+          Baixar Currículo 📄
+         </button>
+
+          <a href="https://www.linkedin.com/in/renancdoc/" target="_blank" class="social-link">
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="languages-grid">
+      <div class="lang-item" *ngFor="let lang of languages">
+        <span class="lang-name">{{ lang.name }}</span>
+        <span class="lang-dot">·</span>
+        <span class="lang-level">{{ lang.level }}</span>
+      </div>
+    </div>
+    <hr class="divider">
+
+    <div class="skills-section">
+      <h2 class="section-title">Minhas <span class="highlight">Competências</span></h2>
+
+      <div class="skills-grid">
+        <div class="skill-card design">
+          <h3>🎨 Design & Estratégia</h3>
+          <ul>
+            <li *ngFor="let skill of designSkills">{{ skill }}</li>
+          </ul>
+        </div>
+
+        <div class="skill-card dev">
+          <h3>💻 Tech & Front-end</h3>
+          <ul>
+            <li *ngFor="let skill of devSkills">{{ skill }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+
+
+    <hr class="divider">
+
+    <div class="timeline-section">
+      <h2 class="section-title">Experiência <span class="highlight">Profissional</span></h2>
+
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let item of careerTimeline">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">{{ item.year }}</div>
+          <div class="timeline-content">
+            <h3>{{ item.title }}</h3>
+            <h4>{{ item.company }}</h4>
+            <p>{{ item.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="process-section">
+      <h2 class="section-title">Como eu <span class="highlight">Trabalho</span></h2>
+      <p class="section-subtitle">Do conceito à implementação, unindo estética e funcionalidade.</p>
+
+      <div class="process-grid">
+        <div class="process-card" *ngFor="let step of workProcess; let i = index">
+          <div class="step-number">0{{ i + 1 }}</div>
+          <div class="icon">{{ step.icon }}</div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="personal-section">
+      <h3>Além do Pixel...</h3>
+      <p>
+        Muito além dos pixels e códigos, minha base é a minha família. Sou casado com a
+        <strong>Nathalia</strong> e pai orgulhoso da <strong>Maju</strong>.
+      </p>
+      <p style="margin-top: 10px;">
+        Acredito que a criatividade vem das experiências reais: seja na emoção de torcer pelo
+        <span class="text-flamengo">Flamengo</span>, na imersão de um bom <strong>game</strong>
+        ou explorando as novidades da tecnologia. É essa mistura que mantém minha mente sempre ativa.
+      </p>
+    </div>
+
+  </div>
+</section>

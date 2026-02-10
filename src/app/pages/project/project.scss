@@ -1,0 +1,132 @@
+/* Garante o fundo e altura mínima */
+.project-details {
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  /* IMPORTANTE: Sem overflow:hidden aqui, para deixar a página rolar */
+}
+
+/* Estilo do Header */
+.project-header {
+  padding: 60px 0 40px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--surface-color) 0%, var(--bg-color) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  h1 { font-size: 2.5rem; margin-bottom: 16px; color: var(--text-main); }
+  .description { color: var(--text-muted); max-width: 600px; margin: 0 auto 24px; }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--text-muted);
+    &:hover { color: var(--primary-color); }
+  }
+}
+
+/* Botão do PDF */
+/* --- CSS CORRIGIDO PARA OS BOTÕES --- */
+
+/* Container que segura os botões */
+.project-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+/* Estilo BASE para todos os botões (Reset de Link) */
+.btn-action {
+  display: inline-flex; /* Garante que largura/altura funcionem */
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* Espaço entre texto e ícone */
+
+  padding: 12px 30px; /* Mais gordinho */
+  border-radius: 50px; /* Bem redondo */
+
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none !important; /* Remove sublinhado a força */
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 1. Botão Ver Online (O Destaque) */
+.btn-live {
+  background-color: #3B82F6; /* Azul direto (garantia) */
+  color: #ffffff !important; /* Texto branco */
+  border: 1px solid #3B82F6;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); /* Sombra neon */
+
+  &:hover {
+    background-color: #2563EB; /* Azul mais escuro no hover */
+    transform: translateY(-3px); /* Sobe um pouquinho */
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+  }
+}
+
+/* 2. Botão GitHub */
+.btn-github {
+  background-color: #24292e; /* Cor oficial GitHub */
+  color: #ffffff !important;
+  border: 1px solid #24292e;
+
+  &:hover {
+    background-color: #000000;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* 3. Botão PDF */
+.btn-pdf {
+  background-color: transparent;
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  &:hover {
+    border-color: #3B82F6;
+    color: #3B82F6;
+    background-color: rgba(59, 130, 246, 0.1);
+  }
+}
+
+/* O Container da Imagem */
+.case-study-container {
+  width: 100%;
+  max-width: 1000px; /* Largura ideal para leitura */
+  margin: 0 auto;
+  background-color: #fff; /* Fundo branco pra imagem não ficar transparente */
+
+  .long-image {
+    width: 100%;
+    height: auto;
+    display: block; /* Remove espaços vazios */
+  }
+}
+
+/* Rodapé */
+.project-footer {
+  text-align: center;
+  padding: 80px 0;
+  h3 { margin-bottom: 20px; }
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  .tag {
+    font-size: 0.8rem;
+    color: var(--accent-light);
+    background: rgba(139, 92, 246, 0.1);
+    padding: 4px 12px;
+    border-radius: 12px;
+  }
+}

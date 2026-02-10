@@ -1,1 +1,94 @@
-/* You can add global styles to this file, and also import other style files */
+/* src/styles.scss */
+
+:root {
+  /* --- PALETA DE CORES (Tech Blue & Purple) --- */
+
+  /* Base */
+  --bg-color: #0B0F1A;        /* Background principal */
+  --surface-color: #141A2A;   /* Cards / Navbar */
+
+  /* Primária (Azul Tech) */
+  --primary-color: #3B82F6;
+  --primary-hover: #2563EB;
+
+  /* Destaque (Accent Roxo Neon) */
+  --accent-color: #8B5CF6;
+  --accent-light: #A78BFA;
+
+  /* Textos */
+  --text-main: #E5E7EB;       /* Quase branco */
+  --text-muted: #9CA3AF;      /* Cinza médio */
+
+  /* Espaçamentos e Layout */
+  --gap-sm: 8px;
+  --gap-md: 16px;
+  --gap-lg: 32px;
+  --gap-xl: 64px;
+  --border-radius: 12px;      /* Um pouco mais arredondado fica mais moderno */
+  --container-width: 1200px;
+
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif; /* Fonte clean */
+}
+
+/* Reset Básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased; /* Deixa a fonte mais nítida */
+}
+
+/* Tipografia */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-main);
+  line-height: 1.2;
+  margin-bottom: var(--gap-md);
+  font-weight: 700;
+  letter-spacing: -0.02em; /* Deixa títulos mais "apertadinhos" e modernos */
+}
+
+a {
+  text-decoration: none;
+  color: var(--primary-color);
+  transition: 0.3s ease;
+  &:hover { color: var(--accent-color); }
+}
+
+/* --- Classes Utilitárias Globais --- */
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--gap-md);
+  width: 100%;
+}
+
+/* Texto com Gradiente (Usar na classe .highlight) */
+.text-gradient {
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Scrollbar Bonita (Opcional, mas dá um toque pro) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}

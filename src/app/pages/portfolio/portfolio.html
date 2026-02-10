@@ -1,0 +1,53 @@
+<section class="portfolio-page">
+  <div class="container">
+
+    <div class="page-header">
+      <h1>Meus <span class="highlight">Projetos</span></h1>
+      <p>Uma coleção de desafios resolvidos com design e código.</p>
+    </div>
+
+    <div class="filter-controls">
+      <button
+        class="filter-btn"
+        [class.active]="activeFilter === 'all'"
+        (click)="setFilter('all')">
+        Todos
+      </button>
+
+      <button
+        class="filter-btn"
+        [class.active]="activeFilter === 'design'"
+        (click)="setFilter('design')">
+        UX/UI Design
+      </button>
+
+      <button
+        class="filter-btn"
+        [class.active]="activeFilter === 'dev'"
+        (click)="setFilter('dev')">
+        Desenvolvimento
+      </button>
+    </div>
+
+    <div class="projects-grid">
+      <app-card
+        *ngFor="let project of visibleProjects"
+        [title]="project.title"
+        [description]="project.description"
+        [image]="project.image || ''"
+        [tags]="project.tags"
+        [route]="['/project', project.id]">
+      </app-card>
+    </div>
+
+    <div class="empty-state" *ngIf="visibleProjects.length === 0">
+      <p>Nenhum projeto encontrado nesta categoria ainda.</p>
+    </div>
+
+    <div class="portfolio-cta">
+      <h3>Gostou do que viu?</h3>
+      <app-button route="/contato" label="Iniciar um Projeto" variant="primary"></app-button>
+    </div>
+
+  </div>
+</section>

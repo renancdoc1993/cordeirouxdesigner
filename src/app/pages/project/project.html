@@ -1,0 +1,58 @@
+<section class="project-details" *ngIf="project; else notFound">
+
+  <div class="project-header">
+    <div class="container">
+      <a routerLink="/portfolio" class="back-link">← Voltar para Projetos</a>
+
+      <h1>{{ project.title }}</h1>
+      <p class="description">{{ project.description }}</p>
+
+      <div class="tags">
+        <span *ngFor="let tag of project.tags" class="tag">{{ tag }}</span>
+      </div>
+
+      <div class="project-actions">
+
+        <a *ngIf="project.liveUrl"
+           [href]="project.liveUrl"
+           target="_blank"
+           class="btn-action btn-live">
+           Ver Online 🌐
+        </a>
+
+        <a *ngIf="project.githubUrl"
+           [href]="project.githubUrl"
+           target="_blank"
+           class="btn-action btn-github">
+           GitHub 💻
+        </a>
+
+        <a *ngIf="project.pdfUrl"
+           [href]="project.pdfUrl"
+           target="_blank"
+           class="btn-action btn-pdf">
+           Ver PDF 📄
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="case-study-container" *ngIf="project.longImage">
+    <img [src]="project.longImage" [alt]="project.title" class="long-image">
+  </div>
+
+  <div class="project-footer container">
+    <h3>Gostou deste case?</h3>
+    <app-button route="/contato" label="Vamos criar algo assim?" variant="primary"></app-button>
+  </div>
+
+</section>
+
+<ng-template #notFound>
+  <div class="container error-container">
+    <h2>Projeto não encontrado 😕</h2>
+    <p>Parece que o link está quebrado ou o projeto não existe.</p>
+    <app-button route="/portfolio" label="Voltar para o Portfólio" variant="outline"></app-button>
+  </div>
+</ng-template>

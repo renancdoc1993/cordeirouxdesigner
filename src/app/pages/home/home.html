@@ -1,0 +1,113 @@
+<section class="hero-section">
+  <div class="container hero-content">
+
+    <div class="hero-text">
+      <span class="greeting">Olá, eu sou o Renan Cordeiro 👋</span>
+      <h1>UX Designer & <br> <span class="highlight">Frontend Developer</span></h1>
+      <p>
+        Crio experiências digitais que unem estética, usabilidade e código limpo.
+        Transformo problemas complexos em interfaces intuitivas.
+      </p>
+
+      <div class="hero-actions">
+        <app-button
+          route="/portfolio"
+          label="Ver Projetos"
+          variant="primary">
+        </app-button>
+
+        <app-button
+          route="/contato"
+          label="Vamos Conversar"
+          variant="outline">
+        </app-button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="assets/homeimage.jpg" alt="Renan Cordeiro" class="floating-img">
+    </div>
+
+  </div>
+</section>
+
+<section class="services-section">
+  <div class="container">
+
+    <div class="services-header">
+      <h2>Como posso <span class="highlight">ajudar</span></h2>
+      <p>Design estratégico e desenvolvimento preciso para tirar ideias do papel.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="icon">🎨</div>
+        <h3>Product Design</h3>
+        <p>Do discovery à entrega final. Crio interfaces intuitivas focadas na experiência do usuário e métricas de negócio.</p>
+        <ul class="service-list">
+          <li>UI & UX Design</li>
+          <li>Prototipagem</li>
+          <li>User Research</li>
+        </ul>
+      </div>
+
+      <div class="service-card highlight-card">
+        <div class="icon">💻</div>
+        <h3>Front-end & UI Dev</h3>
+        <p>Transformo layouts em código semântico, performático e fiel ao design original, facilitando a vida do time de back-end.</p>
+        <ul class="service-list">
+          <li>Angular & React</li>
+          <li>HTML5 & SCSS</li>
+          <li>Micro-interações</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🧩</div>
+        <h3>Design Systems</h3>
+        <p>Crio e mantenho bibliotecas de componentes que garantem consistência visual e velocidade no desenvolvimento.</p>
+        <ul class="service-list">
+          <li>Documentação</li>
+          <li>Tokens de Design</li>
+          <li>Governança</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="featured-section">
+  <div class="container">
+
+    <div class="section-header">
+      <h2>Trabalhos em <span class="highlight">Destaque</span></h2>
+      <app-button route="/portfolio" label="Ver todos" variant="outline"></app-button>
+    </div>
+
+    <div class="projects-grid">
+      <app-card
+        *ngFor="let project of featuredProjects"
+        [title]="project.title"
+        [description]="project.description"
+        [image]="project.image || ''"
+        [tags]="project.tags"
+        [route]="project.route">
+      </app-card>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Tem um projeto em mente?</h2>
+      <p>Estou disponível para novos desafios e parcerias. Vamos transformar sua ideia em realidade.</p>
+
+      <app-button route="/contato" label="Iniciar Projeto" variant="primary"></app-button>
+    </div>
+  </div>
+</section>
+

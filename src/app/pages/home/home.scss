@@ -1,0 +1,239 @@
+/* --- CONFIGURAÇÕES GLOBAIS DE SEÇÃO --- */
+section {
+  padding: var(--gap-xl) 0;
+  position: relative;
+}
+
+.section-header, .services-header {
+  margin-bottom: var(--gap-lg);
+  text-align: left; // Padronizado para a esquerda conforme solicitado
+
+  h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+
+    .highlight {
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+  }
+
+  p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-top: var(--gap-sm);
+    max-width: 600px;
+  }
+}
+
+/* --- 1. HERO SECTION --- */
+.hero-section {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-xl);
+  align-items: center;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--gap-lg);
+  }
+}
+
+.hero-text {
+  .greeting {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: var(--gap-sm);
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: var(--gap-md);
+
+    .highlight {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      font-size: 2.5rem;
+    }
+  }
+
+  p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: var(--gap-lg);
+    max-width: 500px;
+
+    @media (max-width: 900px) {
+      margin: 0 auto var(--gap-lg) auto;
+    }
+  }
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--gap-md);
+
+  @media (max-width: 900px) {
+    justify-content: center;
+  }
+}
+
+.hero-image {
+  position: relative;
+  display: flex;
+  justify-content: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
+    border-radius: 50%;
+    z-index: -1;
+  }
+
+  .floating-img {
+    max-width: 100%;
+    height: auto;
+    max-height: 500px;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.4));
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+/* --- 2. SERVICES SECTION --- */
+.services-section {
+  margin-top: -60px; // Efeito de sobreposição na Hero
+  z-index: 10;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-lg);
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.service-card {
+  background: var(--surface-color);
+  backdrop-filter: blur(10px);
+  padding: 2.5rem;
+  border-radius: var(--border-radius);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary-color);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  }
+
+  &.highlight-card {
+    background: rgba(40, 40, 40, 0.8);
+    border-color: rgba(59, 130, 246, 0.2);
+  }
+
+  .icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+  h3 { font-size: 1.5rem; margin-bottom: 1rem; color: #fff; }
+  p { font-size: 1rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem; }
+
+  .service-list {
+    list-style: none;
+    li {
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+      padding-left: 1.2rem;
+      position: relative;
+      &::before {
+        content: '→';
+        color: var(--primary-color);
+        position: absolute;
+        left: 0;
+      }
+    }
+  }
+}
+
+/* --- 3. FEATURED PROJECTS --- */
+.featured-section {
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--gap-md);
+    }
+  }
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--gap-lg);
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* --- 4. CTA SECTION --- */
+.cta-box {
+  background: linear-gradient(145deg, var(--surface-color) 0%, #1a1a1a 100%);
+  border: 1px solid rgba(59, 130, 246, 0.1);
+  border-radius: 24px;
+  padding: 5rem 2rem;
+  text-align: center;
+  overflow: hidden;
+
+  h2 { font-size: 2.5rem; margin-bottom: var(--gap-md); }
+  p { font-size: 1.2rem; color: var(--text-muted); margin-bottom: var(--gap-xl); max-width: 600px; margin-left: auto; margin-right: auto; }
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: var(--primary-color);
+    filter: blur(120px);
+    opacity: 0.1;
+    top: -100px;
+    right: -100px;
+    z-index: 0;
+  }
+}
+
+/* --- ANIMAÇÕES --- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

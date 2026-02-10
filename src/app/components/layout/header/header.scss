@@ -1,0 +1,170 @@
+/* header.scss */
+
+/* O Container principal do Header */
+.site-header {
+  background-color: var(--surface-color); /* Fundo um pouco mais claro que o body */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Linha sutil embaixo */
+  padding: 1rem 0;
+  position: sticky; /* Opcional: fixa o header no topo ao rolar */
+  top: 0;
+  z-index: 1000;
+}
+
+/* Onde alinhamos tudo na horizontal */
+.header-content {
+  display: flex;
+  justify-content: space-between; /* Afasta os itens nas pontas */
+  align-items: center; /* Centraliza verticalmente */
+}
+
+/* 1. Estilo do Logo */
+.logo a {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+
+  span {
+    color: var(--primary-color); /* "Portfolio" fica verde neon */
+  }
+}
+
+/* 2. Estilo do Menu */
+.main-nav ul {
+  display: flex; /* Links um ao lado do outro */
+  gap: var(--gap-lg); /* Espaço entre os links */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li a {
+    color: var(--text-muted); /* Cor padrão cinza */
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+
+    /* Efeito visual quando passa o mouse ou está ativo */
+    &.active, &:hover {
+      color: var(--text-main); /* Fica branco */
+
+      &::after {
+        content: '';
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: var(--primary-color);
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+      }
+    }
+  }
+}
+
+/* 3. Estilo do Botão "Contato" */
+.btn-contact {
+  background-color: transparent;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  padding: 8px 20px;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none !important; /* Força sem sublinhado */
+
+  &:hover {
+    background-color: var(--primary-color);
+    color: #000; /* Texto preto no fundo verde */
+    box-shadow: 0 0 15px rgba(0, 255, 148, 0.4); /* Brilho neon */
+    transform: translateY(-2px);
+  }
+}
+/* ... Estilos anteriores (.site-header, .logo, .main-nav, etc) ... */
+
+.header-action {
+  /* Estilo do Botão WhatsApp no Header */
+  .btn-wpp-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 24px;
+    border-radius: 50px;
+
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+
+    /* Efeito Hover (Fica Verde) */
+    &:hover {
+      background-color: rgba(37, 211, 102, 0.1); /* Fundo verde transparente */
+      border-color: #25D366; /* Borda Verde WhatsApp */
+      color: #25D366;        /* Texto Verde WhatsApp */
+      transform: translateY(-2px);
+    }
+  }
+}
+/* ... Seus estilos base anteriores ... */
+
+.menu-toggle {
+  display: none; // Escondido no desktop
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+
+  .bar {
+    width: 30px;
+    height: 3px;
+    background-color: var(--text-main);
+    transition: all 0.3s ease;
+  }
+
+  &.active {
+    .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .bar:nth-child(2) { opacity: 0; }
+    .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+  }
+}
+
+.mobile-only { display: none; }
+
+/* MEDIA QUERY PARA MOBILE (ATÉ 768px) */
+@media (max-width: 768px) {
+  .menu-toggle { display: flex; }
+  .desktop-only { display: none; }
+  .mobile-only { display: block; margin-top: 2rem; }
+
+  .main-nav {
+    position: fixed;
+    top: 0;
+    right: -100%; // Começa fora da tela
+    width: 80%;
+    height: 100vh;
+    background-color: var(--surface-color);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    transition: right 0.4s ease-in-out;
+    padding: 100px 40px;
+    z-index: 1000;
+
+    &.open {
+      right: 0; // Desliza para dentro
+    }
+
+    ul {
+      flex-direction: column;
+      gap: 2rem;
+
+      li a {
+        font-size: 1.5rem; // Links maiores para o toque
+      }
+    }
+  }
+}

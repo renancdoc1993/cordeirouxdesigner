@@ -1,0 +1,53 @@
+.site-footer {
+  background-color: #0d0d0d; /* Quase preto, mais escuro que o fundo normal */
+  padding: var(--gap-lg) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  margin-top: auto; /* Empurra o footer para baixo se a página for curta */
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Permite quebrar linha no celular */
+  gap: var(--gap-md);
+}
+
+.copyright p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+
+  .mobile-break {
+    display: none; /* Esconde a quebra de linha no PC */
+  }
+}
+
+.social-links {
+  display: flex;
+  gap: var(--gap-md);
+
+  a {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: var(--primary-color); /* Fica verde neon no hover */
+    }
+  }
+}
+
+/* Responsivo para Celular */
+@media (max-width: 600px) {
+  .footer-content {
+    flex-direction: column; /* Um item em cima do outro */
+    text-align: center;
+  }
+
+  .copyright .mobile-break {
+    display: block; /* Quebra a linha do texto para não ficar muito largo */
+  }
+}
